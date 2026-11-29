@@ -1,0 +1,7 @@
+# Build & runtime artifacts
+*.exe
+*.res
+*.o
+*.obj
+*.ini
+*.log
