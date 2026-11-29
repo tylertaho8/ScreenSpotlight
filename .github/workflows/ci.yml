@@ -17,18 +17,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup MinGW-w64
+      - name: Setup MinGW-w64 (UCRT64)
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: false
-          install: mingw-w64-x86_64-gcc
+          install: mingw-w64-ucrt-x86_64-gcc
 
       - name: Build and run full test suite
-        shell: cmd
-        env:
-          PATH: C:\msys64\mingw64\bin;C:\Windows\System32;C:\Windows;C:\Windows\System32\WindowsPowerShell\v1.0
-        run: test.bat
+        shell: msys2 {0}
+        run: cmd.exe //c test.bat
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4

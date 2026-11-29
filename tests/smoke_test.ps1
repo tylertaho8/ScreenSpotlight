@@ -23,7 +23,8 @@ if ($objdump) {
         ($_.Line -replace '.*DLL Name:\s*', '').Trim()
     }
     foreach ($dll in $imports) {
-        if ($allowedDlls -notcontains $dll) {
+        $isAllowed = ($allowedDlls -contains $dll) -or ($dll -match '^api-ms-win-crt-.*\.dll$')
+        if (-not $isAllowed) {
             throw "Unexpected non-system DLL dependency detected: $dll"
         }
     }
